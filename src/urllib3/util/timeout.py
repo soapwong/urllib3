@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import math
 import time
 import typing
 from enum import Enum
@@ -155,6 +156,10 @@ class Timeout:
             ) from None
 
         try:
+            if not math.isfinite(value):
+                raise ValueError(
+                    "Timeout value %s was %s, but it must be finite." % (name, value)
+                )
             if value <= 0:
                 raise ValueError(
                     "Attempted to set %s timeout to %s, but the "
